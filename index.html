@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Four Brothers Company For Importing Medicines & Medical Supplies</title>
+  <meta name="description" content="FOUR Brothers Company — trusted partner for medical and pharmaceutical imports, distribution, and market access." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="FOUR Brothers Co." />
+  <meta property="og:description" content="Trusted partner for medical & pharmaceutical imports." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/og-image.jpg" />
+  <meta property="og:url" content="https://amanyalnaem.github.io/FOUR_Brothers/" />
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config (optional: extend colors)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth fade-in */
+    .fade-in { animation: fadeIn .8s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity:1; transform: translateY(0);} }
+    /* Glass effect for cards over images */
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,.65); }
+    .dark .glass { background: rgba(17,24,39,.55); }
+  </style>
+  
+  <!-- Schema.org Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FOUR Brothers Company",
+    "url": "https://amanyalnaem.github.io/FOUR_Brothers/",
+    "logo": "https://amanyalnaem.github.io/FOUR_Brothers/images/logo.png",
+    "sameAs": [],
+    "foundingDate": "2018",
+    "description": "Medical and pharmaceutical imports and distribution.",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "info@example.com"
+    }]
+  }
+  </script>
+
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+</head>
+<body class="antialiased text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-900">
+  <!-- Top bar -->
+  <div class="w-full bg-brand-600 text-white text-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M1.5 8.67A3 3 0 0 1 4.5 6h15a3 3 0 0 1 3 2.67l.72 8.67a3 3 0 0 1-2.99 3.33H3.77a3 3 0 0 1-2.99-3.33L1.5 8.67Z"/><path d="M3 6a6 6 0 1 1 12 0H3Z"/></svg>Medical & Pharma Imports</span>
+        <span class="hidden md:inline">Founded 2018</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="langToggle" class="text-white/90 hover:text-white">AR / EN</button>
+        <button id="themeToggle" class="text-white/90 hover:text-white" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200/70 dark:border-gray-800/70">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 font-semibold text-brand-700 dark:text-brand-300">
+        Four Brothers Company For Importing Medicines & Medical Supplies
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:text-brand-600" data-i18n="nav.about">About Us</a>
+        <a href="#values" class="hover:text-brand-600" data-i18n="nav.values">Our Values</a>
+        <a href="#products" class="hover:text-brand-600" data-i18n="nav.products">Product Portfollo</a>
+        <a href="#partners" class="hover:text-brand-600" data-i18n="nav.partners">Our Valuable Partners</a>
+        <a href="#contact" class="hover:text-brand-600" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200 dark:border-gray-800 px-4 pb-4">
+      <div class="flex flex-col gap-3 text-sm pt-3">
+        <a href="#about" class="hover:text-brand-600" data-i18n="nav.about">About Us</a>
+        <a href="#values" class="hover:text-brand-600" data-i18n="nav.values">Our Values</a>
+        <a href="#advantages" class="hover:text-brand-600" data-i18n="nav.advantages">Strategic Advantages</a>
+        <a href="#WhyChoose" class="hover:text-brand-600" data-i18n="nav.whychoose">Why Choose Us</a>
+        <a href="#products" class="hover:text-brand-600" data-i18n="nav.products">Product Portfollo</a>
+        <a href="#partners" class="hover:text-brand-600" data-i18n="nav.partners">Our Valuable Partners</a>
+        <a href="#contact" class="hover:text-brand-600" data-i18n="nav.contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative">    
+    <div class="absolute inset-0 -z-10">
+      <img src="images/main_photo.jpg" alt="Medical supply background" class="w-full h-full object-cover" />
+      
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-24 md:py-36 text-white">
+      <div class="max-w-3xl fade-in">
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Trusted Partner for Medical & Pharmaceutical Imports</h1>
+        <p class="mt-4 text-white/90 md:text-lg" data-i18n="hero.subtitle">Delivering quality, compliance, and speed to empower healthcare providers.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-5 py-3 font-medium">Get in touch
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M13.5 4.5L21 12l-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="#products" class="inline-flex items-center gap-2 rounded-xl bg-white/90 text-gray-900 hover:bg-white px-5 py-3 font-medium">View products</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold" data-i18n="about.title">About Us</h2>
+        <p class="mt-4 text-gray-600 dark:text-gray-300" data-i18n="about.body">
+          Four Brothers Co. was established in 2018.<br>
+          We gained a reputation as a reliable company that is committed to high standard of customer services.<br>
+          We pride ourselves on offering a personalized approach, providing support and flexibility to help healthcare providers
+          access the products they need to best serve their patients.<br>
+          Our strong business network help us in penetrating different sectors of business in timely fashion.
+        </p>
+      </div>
+      <div class="relative aspect-[4/3] rounded-3xl overflow-hidden">
+        <img src="images/istockphoto.webp" alt="Warehouse operations" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section id="mission" class="py-16 md:py-8 bg-gray-50 dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-6 items-start">
+      <div class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60">
+        <h3 class="text-xl font-bold" data-i18n="mission.title">Our Mission</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300" data-i18n="mission.body">Collaborate with world-class reputable companies with an aim to introduce high quality products for the local community.<br>
+          Tackle the unmet needs in the local healthcare sector in different therapeutic areas.</p>
+      </div>
+      <div class="rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60">
+        <img src="images/360_F_88530117_yIEF3FLZlxRPEdwgDLmTMH7fcdTnH7D6.jpg" alt="" class="rounded-3xl">
+      </div>
+    </div>
+    
+  </section>
+  <section id="mission" class="py-16 md:py-8 bg-gray-50 dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-6 items-start">
+      <div class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60">
+        <img
+          src="images/our-vision-drawn-white-brick-wall-d-inscription-modern-illustation-blue-arrow-hand-icons-around-brickwall-89018617.webp"
+          alt="" class="rounded-3xl">
+      </div>
+      <div id="vision"
+        class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60">
+        <h3 class="text-xl font-bold" data-i18n="vision.title">Our Vision</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300" data-i18n="vision.body">Our Vision is to be a trusted partner in
+          the healthcare sector through delivering essential medications and healthcare
+          products with unparalleled service, accuracy, and dedication.<br>
+          We are committed to building lasting partnership with reputable companies, ensuring that our clients receive the
+          most
+          trusted and effective medications.
+        </p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section id="values" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4">
+      <h3 class="text-2xl md:text-3xl font-bold" data-i18n="values.title">Our Values</h3>
+      <div class="mt-8 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Value card -->
+        <div class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="font-semibold">Innovation</h4>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Create an environment that fosters creativity and openness to new ideas leading to advancement in skills, technology and processes.</p>
+        </div>
+        <div class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="font-semibold">Performance Focus</h4>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Determined to achieve our business objectives and explore opportunities for accelerating growth.</p>
+        </div>
+        <div class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="font-semibold">Customer Delight</h4>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Achieve excellence in our products and services to exceed customer expectations and build long term relationships.</p>
+        </div>
+      </div>
+      <div class="max-w-5xl mx-auto mt-8 grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols- gap-6">
+      
+            <img src="images/medicine-doctor-with-stethoscope-hand-hospital-background-medical-technology-healthcare-medical-concept_233554-918.avif" alt="" class="rounded-3xl mx-auto">
+
+    </div>
+  </section>
+
+
+  <!-- Products -->
+  <section id="products" class="py-16 md:py-24 bg-gray-50 dark:bg-gray-950">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold" data-i18n="products.title">Product Portfolio</h3>
+          <p class="mt-2 text-gray-600 dark:text-gray-300 text-sm" data-i18n="products.subtitle">Our diverse product portfolio is meticulously curated to meet the complex needs of the healthcare industry, including
+          but not limited to:</p>
+        </div>
+        <div>
+          <label class="sr-only" for="productSearch">Search products</label>
+          <input id="productSearch" type="text" placeholder="Search products…" class="rounded-xl border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+      </div>
+      <div id="productGrid" class="mt-8 grid sm:grid-cols-1 lg:grid-cols-2 gap-14">
+        <!-- Product Card Template (repeat / edit) -->
+        <article class="product-card p-4 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
+            <img src="images/ΦΑΡΜΑΚΑ-shutterstock_1467910202-scaled.jpg" alt="Surgical gloves" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="mt-4 font-semibold">Pharmaceuticals</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300">A wide range of prescription and over-the-counter medications sourced from leading global manufacturers.</p>
+        </article>
+        <article class="product-card p-4 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
+            <img src="images/medical-devices-te.jpg" alt="IV Cannulas" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="mt-4 font-semibold">Medical Devices</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-300">State-of-the-art medical devices and equipment that meet the highest standards of functionality and reliability.</p>
+        </article>
+        <article class="product-card p-4 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
+            <img src="images/health_products_distributors_inc__cover.jfif" alt="IV Cannulas" class="w-full h-full object-cover" />
+          </div>
+        </article>
+        <article class="product-card p-4 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800">
+            <img src="images/must-have-products-2022-large.avif" alt="IV Cannulas" class="w-full h-full object-cover" />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section id="partners" class="py-16 md:py-24 ">
+    <div class="max-w-7xl mx-auto px-4">
+      <h3 class="text-2xl md:text-3xl font-bold" data-i18n="partners.title">Our Valuable Partners</h3>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 items-center">
+        <!-- Placeholder logos -->
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+              <h4 class="text-center font-semibold"><a href="https://www.aquamedikal.com" target="_blank" class="text-blue-600 hover:underline">Aqua Medikal
+                (Turkey)</a>
+                </h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://rozanacosmetic.com/" target="_blank" class="text-blue-600 hover:underline">SN Kimya
+            (Turkey)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://wilsonnutra.com/" target="_blank" class="text-blue-600 hover:underline">Wilson Nutra (USA)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://www.bariatricpal.com/" target="_blank" class="text-blue-600 hover:underline">Bariatric Pal
+            (USA)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://todahealthcare.com/" target="_blank" class="text-blue-600 hover:underline">Toda Healthcare
+            (India)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://www.tan90thermal.com/" target="_blank" class="text-blue-600 hover:underline">Tan90 Thermal
+            (India)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://motakadema.com/" target="_blank" class="text-blue-600 hover:underline">Motakadema Pharma
+            (Jordan)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://platinumpharma.com.pk/" target="_blank" class="text-blue-600 hover:underline">Platinum Pharma
+            (Pakistan)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="http://www.peeplocal.com/beauty/beijing-global-huayu-technology-development-co-ltd" target="_blank"
+            class="text-blue-600 hover:underline">Beijing Global Huayu (China)</a></h4>
+        </article>
+        <article class="product-card p-2 rounded-3xl border border-gray-200 dark:border-gray-800">
+          <h4 class="text-center font-semibold"><a href="https://glowera.eu/" target="_blank" class="text-blue-600 hover:underline">Glowera (Greece)</a></h4>
+        </article>
+        
+      </div>
+      
+      <div id="map" style="height: 600px; border-radius: 12px;"></div>
+      
+      <!-- Leaflet CSS & JS -->
+      <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+      <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+      
+      <script>
+        // Initialize map without attribution
+        var map = L.map('map', { attributionControl: false }).setView([25, 20], 2);
+
+        // Tile layer in English only
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '' // removes attribution text
+        }).addTo(map);
+
+        // Kuwait location
+        var kuwaitCoords = [29.3759, 47.9774];
+        var kuwaitMarker = L.marker(kuwaitCoords).addTo(map)
+          .bindPopup("<b>Kuwait</b>").openPopup();
+
+        // Partner companies (adjusted coordinates)
+        var partners = [
+          { name: "Aqua Medikal", coords: [41.0082, 28.9784], url: "https://www.aquamedikal.com" }, // Istanbul
+          { name: "SN Kimya (Rozana)", coords: [36.8121, 34.6415], url: "https://rozanacosmetic.com/" }, // Mersin
+          { name: "Wilson Nutra", coords: [48.0, -100.0], url: "https://wilsonnutra.com/" }, // far north USA
+          { name: "Bariatric Pal", coords: [40.7128, -74.0060], url: "https://www.bariatricpal.com/" }, // New York
+          { name: "Toda Healthcare", coords: [10.0, 77.0], url: "https://todahealthcare.com/" }, // shifted south India
+          { name: "Tan90 Thermal", coords: [13.0827, 80.2707], url: "https://www.tan90thermal.com/" }, // Chennai
+          { name: "Motakadema Pharma", coords: [31.9632, 35.9304], url: "https://motakadema.com/" }, // Jordan
+          { name: "Platinum Pharma", coords: [31.5204, 74.3587], url: "https://platinumpharma.com.pk/" }, // Lahore
+          { name: "Beijing Global Huayu", coords: [39.9042, 116.4074], url: "http://www.peeplocal.com/beauty/beijing-global-huayu-technology-development-co-ltd" }, // Beijing
+          { name: "Glowera", coords: [37.9838, 23.7275], url: "https://glowera.eu/" } // Athens
+        ];
+
+        // Add markers + arrows to Kuwait
+        partners.forEach(function (p) {
+          // Marker
+          var marker = L.marker(p.coords).addTo(map)
+            .bindPopup(`<b><a href="${p.url}" target="_blank">${p.name}</a></b>`);
+
+          // Arrow line to Kuwait
+          L.polyline([p.coords, kuwaitCoords], {
+            color: 'red',
+            weight: 2,
+            dashArray: '5,5'
+          }).addTo(map);
+        });
+      </script>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 md:py-24 bg-gray-50 dark:bg-gray-950">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-bold" data-i18n="contact.title">Contact Us</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300" data-i18n="contact.subtitle">Send us a message and we’ll get back to you promptly.</p>
+        <ul class="mt-6 space-y-2 text-sm">
+          <li><strong>Four Brothers Company For Importing Medicines & Medical Supplies</strong></li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-envelope text-black text-xl"></i>
+              <a href="mailto:a.alastal@4brothersq8.com" class="hover:underline text-black">
+                a.alastal@4brothersq8.com
+              </a>
+            </li>
+            
+            <li class="flex items-center gap-3">
+              <i class="fas fa-globe text-black text-xl"></i>
+              <a href="http://www.4brothersq8.com" target="_blank" class="hover:underline text-black">
+                www.4brothersq8.com
+              </a>
+            </li>
+            
+            <li class="flex items-center gap-3">
+              <i class="fas fa-phone text-blue text-xl"></i>
+              <span>+965 556 550 94</span>
+            </li>
+        </ul>
+      </div>
+      <form action="https://formspree.io/f/your-id" method="POST" class="p-6 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm mb-1" for="name" data-i18n="contact.name">Name</label>
+            <input id="name" name="name" required class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm mb-1" for="email" data-i18n="contact.email">Email</label>
+            <input id="email" name="email" type="email" required class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 px-3 py-2" />
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm mb-1" for="message" data-i18n="contact.message">Message</label>
+          <textarea id="message" name="message" rows="5" required class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 px-3 py-2"></textarea>
+        </div>
+        <button class="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-5 py-3 font-medium" data-i18n="contact.send">Send message</button>
+        <p class="mt-2 text-xs text-gray-500" data-i18n="contact.note">By submitting, you agree to be contacted about your inquiry.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <p>© <span id="year"></span> Four Brothers Company For Importing Medicines & Medical Supplies. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#privacy" class="hover:underline">Privacy</a>
+        <a href="#terms" class="hover:underline">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Dark mode toggle with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Simple product search filter
+    const searchInput = document.getElementById('productSearch');
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      productCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    // EN/AR bilingual toggle (static dictionary)
+    const langToggle = document.getElementById('langToggle');
+    const dict = {
+      ar: {
+        'nav.about': 'من نحن',
+        'nav.mission': 'رسالتنا',
+        'nav.vision': 'رؤيتنا',
+        'nav.values': 'قيمنا',
+        'nav.products': 'المنتجات',
+        'nav.partners': 'شركاؤنا',
+        'nav.contact': 'تواصل',
+        'hero.subtitle': 'نوفّر الجودة والامتثال والسرعة لتمكين مقدّمي الرعاية الصحية.',
+        'about.title': 'من نحن',
+        'about.body': 'تأسست شركة فور براذرز عام ٢٠١٨.يتمتع شركاؤنا التجاريون بخبرة ومعرفة واسعة في مجال الأدوية.اكتسبنا سمعة طيبة كشركة موثوقة ملتزمة بأعلى معايير خدمة العملاء.نفخر بتقديم نهج شخصي، وتوفير الدعم والمرونة لمساعدة مقدمي الرعاية الصحية على الوصول إلى المنتجات التي يحتاجونها لخدمة مرضاهم على أفضل وجه.تساعدنا شبكتنا التجارية القوية على اختراق مختلف قطاعات الأعمال في الوقت المناسب.',
+        'mission.title': 'رسالتنا',
+        'mission.body': 'نتعاون مع شركات عالمية مرموقة بهدف تقديم منتجات عالية الجودة للمجتمع المحلي.نسعى لتلبية الاحتياجات غير الملباة في قطاع الرعاية الصحية المحلي في مختلف المجالات العلاجية.',
+        'vision.title': 'رؤيتنا',
+        'vision.body': 'رؤيتنا هي أن نكون شريكًا موثوقًا في قطاع الرعاية الصحية، من خلال تقديم الأدوية الأساسية ومنتجات الرعاية الصحية بجودة لا مثيل لها، ودقة متناهية، وتفانٍ لا مثيل له.نلتزم ببناء شراكات مستدامة مع شركات مرموقة، لضمان حصول عملائنا على أكثر الأدوية فعالية وموثوقية.',
+        'values.title': 'قيمنا الأساسية',
+        'products.title': 'محفظة المنتجات',
+        'products.subtitle': 'تم اختيار محفظة منتجاتنا المتنوعة بعناية لتلبية الاحتياجات المعقدة لصناعة الرعاية الصحية، بما في ذلك على سبيل المثال لا الحصر:',
+        'partners.title': 'شركاؤنا القيمون',
+        'contact.title': 'تواصل معنا',
+        'contact.subtitle': 'أرسل رسالتك وسنعود إليك سريعًا.',
+        'contact.name': 'الاسم',
+        'contact.email': 'البريد الإلكتروني',
+        'contact.message': 'الرسالة',
+        'contact.send': 'إرسال الرسالة',
+        'contact.note': 'بالإرسال، فإنك توافق على التواصل معك بخصوص استفسارك.'
+      }
+    };
+    let currentLang = 'en';
+    function applyLang(lang){
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.documentElement.lang = (lang === 'ar') ? 'ar' : 'en';
+      document.body.classList.toggle('font-[Tajawal]', lang==='ar');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const txt = dict[lang]?.[key];
+        if (txt) el.textContent = txt;
+      });
+      currentLang = lang;
+    }
+    langToggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'ar' : 'en'));
+  </script>
+</body>
+</html>
